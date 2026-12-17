@@ -1,0 +1,149 @@
+.retro-skel-block {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--pixel) 28%, transparent);
+  background-color: color-mix(in srgb, var(--shadow) 52%, var(--surface));
+}
+
+.retro-skel-block--accent {
+  background-color: color-mix(in srgb, var(--sunlight) 28%, var(--surface));
+}
+
+.retro-skel-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 2px solid var(--pixel);
+  background-color: var(--surface);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--shadow) 70%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 8px 8px;
+}
+
+.retro-skel-map-canvas {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid var(--pixel);
+  background-color: color-mix(in srgb, var(--sky) 24%, var(--surface));
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--pixel) 12%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--pixel) 12%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+}
+
+.retro-skel-xp-track {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 3px solid var(--pixel);
+  background: var(--surface);
+}
+
+.retro-skel-xp-pip {
+  height: 0.75rem;
+  background-color: color-mix(in srgb, var(--gold-xp) 26%, var(--shadow));
+}
+
+.retro-empty-card {
+  position: relative;
+  border-width: 3px;
+  box-shadow: 5px 5px var(--shadow);
+}
+
+.retro-empty-art {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 3px solid var(--pixel);
+  box-shadow: 3px 3px var(--shadow);
+  background-color: var(--surface);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--sunlight) 46%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 8px 8px;
+}
+
+@keyframes retro-pixel-pulse {
+  0%,
+  100% {
+    opacity: 0.52;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+@keyframes retro-pixel-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes retro-radar-blink {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .retro-skel-block {
+    animation: retro-pixel-pulse 1200ms steps(4, end) infinite;
+  }
+
+  .retro-skel-block::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--card) 55%, transparent) 50%,
+      transparent 100%
+    );
+    animation: retro-pixel-sweep 1500ms steps(6, end) infinite;
+  }
+
+  .retro-skel-xp-pip {
+    animation: retro-pixel-pulse 1200ms steps(3, end) infinite;
+  }
+
+  .retro-skel-radar {
+    animation: retro-radar-blink 1000ms steps(2, end) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-skel-block,
+  .retro-skel-xp-pip,
+  .retro-skel-radar {
+    animation: none;
+    opacity: 0.82;
+  }
+
+  .retro-skel-block::after {
+    display: none;
+  }
+}
